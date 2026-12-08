@@ -1046,7 +1046,7 @@
           emoji: '🎓',
           video: true,
           title: '마스터 졸업!',
-          desc: '"' + e.w + '" 을(를) 3번 연속 맞혔어요! 별 5개 보너스!',
+          desc: '"' + e.w + '" 3번 연속 정답! 별 5개를 받았어요 🎉',
           stars: '+5 ⭐',
           btn: '계속하기',
           onBtn: function () { }
