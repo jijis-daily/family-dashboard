@@ -504,7 +504,7 @@
     });
   }
   function renderMistakeCTA() {
-    var n = allWords().length;
+    var n = reviewPool(999).length;
     $('mistakeCount').textContent = n;
     $('goWords').hidden = false;
   }
@@ -654,7 +654,8 @@
         var before = state.words[w].streak || 0;
         var graduated = markRight(w);
         if (graduated) {
-          setTimeout(function () { toast('🎓 "' + w + '" 졸업! 잘했어!'); }, 700);
+          addStars(5);
+          setTimeout(function () { toast('🎓 "' + w + '" 졸업! 별 5개 보너스!'); }, 700);
         } else if (before + 1 >= MASTER_AT - 1) {
           setTimeout(function () { toast('"' + w + '" 한 번만 더 맞히면 졸업!'); }, 700);
         }

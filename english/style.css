@@ -54,6 +54,7 @@ h1, h2, h3, p { margin: 0; }
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
+  min-height: 100vh;
   min-height: 100dvh;
   background:
     radial-gradient(120% 60% at 100% 0%, #F1FAFF 0%, rgba(241, 250, 255, 0) 60%),
@@ -154,7 +155,6 @@ h1, h2, h3, p { margin: 0; }
   pointer-events: none;
 }
 .hero::before { width: 92px; height: 92px; top: -36px; right: 30px; box-shadow: 44px 12px 0 -14px rgba(255,255,255,.75), 90px -6px 0 -34px rgba(255,255,255,.7); }
-.hero::after { width: 54px; height: 54px; bottom: -34px; left: 118px; opacity: .55; box-shadow: 34px 16px 0 -18px rgba(255,255,255,.55); }
 
 .quokka-video {
   position: relative;
@@ -366,6 +366,7 @@ body.chat-mode .app { padding-bottom: 0; }
 .chat {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   padding: 0;
 }
