@@ -164,10 +164,10 @@ const THEMES = [
       },
       {
         q: 'Here you are. That is five dollars.',
-        qKo: '여기 있어요. 오천 원이에요.',
-        sample: 'Here you are. Thank you!',
-        sampleKo: '여기요. 고마워요!',
-        expect: [['thank'], ['here you are']],
+        qKo: '여기 있어요. 5달러예요.',
+        sample: 'Thank you!',
+        sampleKo: '고마워요!',
+        expect: [['thank'], ['thanks'], ['here you are']],
         words: ['please']
       },
       {
