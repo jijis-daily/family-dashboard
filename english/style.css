@@ -158,7 +158,7 @@ h1, h2, h3, p { margin: 0; }
 
 .quokka-video {
   position: relative;
-  width: 92px; height: 92px;
+  width: 86px; height: 86px;
   flex: none;
   border-radius: 50%;
   overflow: hidden;
@@ -210,7 +210,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .bubble-en b { color: var(--blue); }
 .bubble-ko {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink2);
   margin-top: 3px;
@@ -272,6 +272,7 @@ h1, h2, h3, p { margin: 0; }
   transition: transform .2s ease, filter .2s ease, opacity .2s ease;
 }
 .gift.ready { opacity: 1; filter: none; animation: giftShake 1.6s ease-in-out infinite; }
+.gift.done { opacity: .95; filter: none; }
 .gift:active { transform: scale(.9); }
 
 /* ---------- 테마 그리드 ---------- */

@@ -377,6 +377,7 @@
     var gift = $('btnGift');
     var ready = n >= GOAL_TARGET && !state.giftOpened;
     gift.classList.toggle('ready', ready);
+    gift.classList.toggle('done', !!state.giftOpened);
     gift.textContent = state.giftOpened ? '🎉' : '🎁';
   }
 
