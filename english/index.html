@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8F4FD">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="쿼카와 함께하는 무료 AI 영어 회화·어휘 복습">
+<title>Quokka Buddy · 쿼카와 영어 회화</title>
+<link rel="icon" href="assets/quokka-avatar.png">
+<link rel="apple-touch-icon" href="assets/quokka-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* 오류 수집(검증용, 화면에는 보이지 않음) */
+  window.__ERR__ = [];
+  window.addEventListener('error', function (e) {
+    try { window.__ERR__.push(String(e.message) + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno); } catch (x) {}
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    try { window.__ERR__.push('promise: ' + String(e.reason)); } catch (x) {}
+  });
+</script>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="app">
+
+  <header class="topbar">
+    <button class="icon-btn" id="btnMenu" type="button" aria-label="설정 열기">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <div class="top-right">
+      <div class="star-pill" id="starPill"><span class="ico" aria-hidden="true">⭐</span><b id="stars">0</b></div>
+      <button class="avatar-btn" id="heroSpeak" type="button" aria-label="쿼카 인사 듣기">
+        <img src="assets/quokka-avatar.png" alt="쿼카 버디">
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 대화 홈 ================= -->
+  <section class="screen" id="screen-home">
+
+    <div class="hero">
+      <div class="quokka-video">
+        <video id="helloVideo" src="assets/quokka-hello.mp4" poster="assets/quokka-pose.jpg"
+               autoplay loop muted playsinline preload="metadata" aria-label="손을 흔드는 쿼카 버디"></video>
+        <span class="ring" aria-hidden="true"></span>
+      </div>
+      <div class="bubble">
+        <p class="bubble-en">Hi! I'm <b>Quokka!</b></p>
+        <p class="bubble-ko">Let's speak English together! 💙</p>
+        <button class="mini-play" id="heroSpeak2" type="button" aria-label="인사 다시 듣기">🔊</button>
+      </div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-ico" aria-hidden="true">🎯</div>
+      <div class="goal-main">
+        <div class="goal-top"><span>Today's Goal</span><b id="goalText">0 / 3</b></div>
+        <div class="goal-title">영어로 3번 말해요</div>
+        <div class="goal-bar"><i id="goalFill"></i></div>
+      </div>
+      <button class="gift" id="btnGift" type="button" aria-label="오늘의 선물 상자">🎁</button>
+    </div>
+
+    <h2 class="sec-title">오늘은 무슨 이야기를 할까? <small>5가지</small></h2>
+    <div class="themes" id="themeGrid"></div>
+
+    <button class="mistake-card" id="goWords" type="button">
+      <span class="mc-ico" aria-hidden="true">📝</span>
+      <span>내가 틀린 단어 <b id="mistakeCount">0</b>개 · 복습하러 가기</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </button>
+  </section>
+
+  <!-- ================= 대화 ================= -->
+  <section class="chat" id="screen-chat" hidden>
+    <div class="chat-head">
+      <button class="icon-btn back" id="chatBack" type="button" aria-label="대화 나가기">←</button>
+      <div class="chat-title">
+        <span class="ce" id="chatEmoji" aria-hidden="true">🦘</span>
+        <div><b id="chatName">호주 동물원</b><small id="chatStep">1 / 5</small></div>
+      </div>
+      <div class="chat-dots" id="chatDots" aria-hidden="true"></div>
+    </div>
+
+    <div class="chat-body" id="chatBody"></div>
+
+    <div class="chat-bottom">
+      <div class="hint-panel" id="hintPanel" hidden></div>
+
+      <div class="dock">
+        <button class="dock-btn alt" id="btnHint" type="button" aria-label="힌트 보기">💡<span>힌트</span></button>
+        <div class="mic-wrap">
+          <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <button class="mic" id="btnMic" type="button" aria-label="눌러서 영어로 말하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/>
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>
+            </svg>
+          </button>
+        </div>
+        <button class="dock-btn" id="btnType" type="button" aria-label="키보드로 입력하기">⌨️<span>입력</span></button>
+      </div>
+      <p class="mic-hint" id="micHint">Tap and speak</p>
+    </div>
+  </section>
+
+  <!-- ================= 단어장 ================= -->
+  <section class="screen" id="screen-words" hidden>
+    <div class="page-head">
+      <h1>내 틀린 단어장</h1>
+      <span class="count-badge" id="wordCount">0</span>
+    </div>
+    <p class="page-sub">대화하다 놓친 단어는 자동으로 여기에 모여요. 3번 연속 맞히면 졸업! 🎓</p>
+    <div class="filters" id="wordFilters"></div>
+    <div class="word-list" id="wordList"></div>
+    <div class="empty" id="wordEmpty" hidden>
+      <div class="big" aria-hidden="true">🦘</div>
+      <p>아직 틀린 단어가 없어요!<br>쿼카와 대화를 시작해 볼까요?</p>
+      <button class="btn blue" id="emptyGoTalk" type="button">대화하러 가기</button>
+    </div>
+  </section>
+
+  <!-- ================= 복습 ================= -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div id="quizRoot"></div>
+  </section>
+
+</div>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <button class="tab on" data-tab="talk" type="button"><span class="ti" aria-hidden="true">💬</span>대화</button>
+  <button class="tab" data-tab="words" type="button"><span class="ti" aria-hidden="true">📚</span>단어장</button>
+  <button class="tab" data-tab="quiz" type="button">
+    <span class="ti" aria-hidden="true">🎯</span>복습
+    <span class="badge" id="tabBadge" hidden>0</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px;text-align:center;font-weight:700">이 앱을 쓰려면 자바스크립트를 켜 주세요 🙂</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
