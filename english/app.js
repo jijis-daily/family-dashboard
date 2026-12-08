@@ -679,7 +679,8 @@
     addStars(10);
     FX.celebrate();
     showModal({
-      emoji: t.emoji,
+      emoji: '🎉',
+      video: true,
       title: '씬 클리어!',
       desc: '"' + t.title + '" 대화를 끝까지 해냈어요. 별 10개를 받았어요!',
       stars: '+10 ⭐',
@@ -865,7 +866,7 @@
     }
     root.innerHTML =
       '<div class="page-head"><h1>복습</h1><span class="count-badge">' + pool.length + '</span></div>' +
-      '<p class="page-sub">틀린 단어 ' + pool.length + '개가 기다리고 있어요. 3번 연속 맞히면 <b>졸업</b>! 🎓</p>' +
+      '<p class="page-sub">틀린 단어 ' + pool.length + '개가 기다리고 있어요.<br>3번 연속 맞히면 <b>졸업</b>! 🎓</p>' +
       '<div class="quiz-modes">' +
       '<button class="qmode" data-mode="flash"><span class="qi">🃏</span><span class="qb"><b>플래시카드</b><small>뒤집어서 뜻과 예문 보기</small></span><span class="go">›</span></button>' +
       '<button class="qmode" data-mode="listen"><span class="qi">👂</span><span class="qb"><b>듣고 뜻 맞히기</b><small>쿼카가 읽어 주는 단어를 골라요</small></span><span class="go">›</span></button>' +
@@ -1042,6 +1043,7 @@
       setTimeout(function () {
         showModal({
           emoji: '🎓',
+          video: true,
           title: '마스터 졸업!',
           desc: '"' + e.w + '" 을(를) 3번 연속 맞혔어요! 별 5개 보너스!',
           stars: '+5 ⭐',
@@ -1097,7 +1099,10 @@
     ov.id = 'modalOverlay';
     ov.innerHTML =
       '<div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="big-emoji">' + (o.emoji || '🎉') + '</div>' +
+      (o.video
+        ? '<video class="modal-video" src="assets/quokka-hello.mp4" poster="assets/quokka-pose.jpg" autoplay loop muted playsinline></video>' +
+          '<div class="big-emoji small">' + (o.emoji || '') + '</div>'
+        : '<div class="big-emoji">' + (o.emoji || '🎉') + '</div>') +
       '<h3>' + esc(o.title) + '</h3>' +
       '<p>' + esc(o.desc) + '</p>' +
       (o.stars ? '<div class="stars-earned">' + esc(o.stars) + '</div>' : '') +

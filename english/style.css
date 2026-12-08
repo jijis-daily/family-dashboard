@@ -153,8 +153,8 @@ h1, h2, h3, p { margin: 0; }
   filter: blur(.3px);
   pointer-events: none;
 }
-.hero::before { width: 92px; height: 92px; top: -34px; right: 34px; box-shadow: 46px 10px 0 -12px rgba(255,255,255,.75); }
-.hero::after { width: 60px; height: 60px; bottom: -30px; left: 40px; }
+.hero::before { width: 92px; height: 92px; top: -36px; right: 30px; box-shadow: 44px 12px 0 -14px rgba(255,255,255,.75), 90px -6px 0 -34px rgba(255,255,255,.7); }
+.hero::after { width: 54px; height: 54px; bottom: -34px; left: 118px; opacity: .55; box-shadow: 34px 16px 0 -18px rgba(255,255,255,.55); }
 
 .quokka-video {
   position: relative;
@@ -267,10 +267,11 @@ h1, h2, h3, p { margin: 0; }
 }
 .gift {
   font-size: 25px; flex: none;
-  filter: grayscale(.55) opacity(.6);
-  transition: transform .2s ease, filter .2s ease;
+  opacity: .45;
+  filter: saturate(.35);
+  transition: transform .2s ease, filter .2s ease, opacity .2s ease;
 }
-.gift.ready { filter: none; animation: giftShake 1.6s ease-in-out infinite; }
+.gift.ready { opacity: 1; filter: none; animation: giftShake 1.6s ease-in-out infinite; }
 .gift:active { transform: scale(.9); }
 
 /* ---------- 테마 그리드 ---------- */
@@ -296,8 +297,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .theme:active { transform: scale(.97); box-shadow: 0 2px 8px rgba(43, 140, 238, .12); }
 .theme .ico { font-size: 26px; line-height: 1; }
-.theme .t-ko { font-size: 13.5px; font-weight: 800; letter-spacing: -.3px; }
-.theme .t-en { font-family: var(--font-en); font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .1px; }
+.theme .t-ko { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.3px; }
+.theme .t-en { display: block; font-family: var(--font-en); font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .1px; }
 .theme .t-prog { display: flex; gap: 3px; margin-top: 2px; }
 .theme .t-prog i { width: 6px; height: 6px; border-radius: 50%; background: #E6EFF7; }
 .theme .t-prog i.on { background: var(--blue-l); }
@@ -431,15 +432,18 @@ body.chat-mode .app { padding-bottom: 0; }
   margin-top: 4px;
 }
 .msg .say .spk {
-  display: inline-grid; place-items: center;
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 26px; height: 26px;
-  margin-left: 6px;
-  vertical-align: -7px;
+  display: grid; place-items: center;
   border-radius: 50%;
   background: var(--sky);
   color: var(--blue);
 }
-.msg .say .spk:active { transform: scale(.88); }
+.msg:not(.me) .say { padding-right: 38px; }
+.msg .say .spk:active { transform: translateY(-50%) scale(.88); }
 
 .msg.me { flex-direction: row-reverse; }
 .msg.me .say {
@@ -764,8 +768,8 @@ body.chat-mode .app { padding-bottom: 0; }
 .qmode .go { color: var(--blue-l); font-size: 18px; font-weight: 900; }
 
 .q-top { display: flex; align-items: center; gap: 10px; padding: 12px 0 6px; }
-.q-bar { flex: 1; height: 8px; border-radius: 999px; background: #EAF2FA; overflow: hidden; }
-.q-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--mint), #6FE3C4); border-radius: 999px; transition: width .35s ease; }
+.q-bar { flex: 1; height: 8px; border-radius: 999px; background: #E1ECF7; overflow: hidden; }
+.q-bar i { display: block; height: 100%; min-width: 6px; background: linear-gradient(90deg, var(--mint), #6FE3C4); border-radius: 999px; transition: width .35s ease; }
 .q-num { font-family: var(--font-en); font-size: 12px; font-weight: 800; color: var(--muted); }
 
 .q-card {
@@ -776,7 +780,7 @@ body.chat-mode .app { padding-bottom: 0; }
   border: 1px solid rgba(43, 140, 238, .07);
   text-align: center;
   margin-bottom: 12px;
-  min-height: 150px;
+  min-height: 196px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -831,13 +835,13 @@ body.chat-mode .app { padding-bottom: 0; }
 .flashcard {
   perspective: 1000px;
   width: 100%;
-  min-height: 210px;
+  min-height: 250px;
   margin-bottom: 12px;
 }
 .fc-inner {
   position: relative;
   width: 100%;
-  min-height: 210px;
+  min-height: 250px;
   transition: transform .55s cubic-bezier(.4, .2, .2, 1);
   transform-style: preserve-3d;
 }
@@ -948,6 +952,18 @@ body.chat-mode .app { padding-bottom: 0; }
   pointer-events: none;
   z-index: 110;
 }
+
+.modal-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto 8px;
+  background: var(--sky);
+  box-shadow: 0 8px 20px rgba(43, 140, 238, .18);
+}
+.modal .big-emoji.small { font-size: 34px; }
 
 /* ---------- 애니메이션 ---------- */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
