@@ -443,7 +443,7 @@ body.chat-mode .app { padding-bottom: 0; }
   background: var(--sky);
   color: var(--blue);
 }
-.msg:not(.me) .say { padding-right: 38px; }
+.msg:not(.me):not(.tip) .say { padding-right: 38px; }
 .msg .say .spk:active { transform: translateY(-50%) scale(.88); }
 
 .msg.me { flex-direction: row-reverse; }

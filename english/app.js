@@ -622,7 +622,7 @@
     if (!clean) return;
     countSpeak();
     var ok = matchesExpect(clean, turn.expect);
-    addMsg({ from: 'me', text: clean, ko: source === 'type' ? '(직접 입력)' : '', cls: ok ? 'correct' : 'nope' });
+    addMsg({ from: 'me', text: clean, cls: ok ? 'correct' : 'nope' });
 
     if (ok) {
       chat.awaiting = false;
